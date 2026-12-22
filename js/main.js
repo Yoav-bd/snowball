@@ -75,6 +75,8 @@ function showWeek(state) {
 for (const button of document.querySelectorAll('[data-show]')) {
   button.addEventListener('click', () => showWeek(button.dataset.show));
 }
+// Open on the old week, so the change can be seen happening.
+showWeek('before');
 $('#fix').addEventListener('click', () => {
   showWeek('after');
   $('[data-show="after"]').focus({ preventScroll: true });
