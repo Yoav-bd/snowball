@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snowball: get ready for the exam in your free gaps</title>
+<meta name="description" content="Snowball is an AI agent for Technion students. It asks exam-style questions in your free gaps, tracks what you miss, and helps you make room for it in the week.">
+<meta name="theme-color" content="#f4f8fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snowball: get ready for the exam in your free gaps">
+<meta property="og:description" content="An AI agent for Technion students. It asks exam-style questions in your free gaps, tracks what you miss, and helps you make room for it in the week.">
+<meta property="og:image" content="https://yoav-bd.github.io/snowball/assets/hero-fallback.jpg">
+<meta property="og:image:alt" content="A snowball on a quiet winter slope in early morning light">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <header class="top wrap">
+    <a class="name" href="#top" id="top">Snowball</a>
+    <div class="signups">
+      <a class="signup" data-link="telegramUrl" role="link" aria-disabled="true">Sign up on Telegram <span class="soon">Coming soon</span></a>
+      <a class="signup second" data-link="webUrl" role="link" aria-disabled="true">Sign up on the web <span class="soon">Coming soon</span></a>
+    </div>
+  </header>
+  <div class="wrap hero-text">
+    <h1>Get ready for the exam in the gaps of your week</h1>
+    <p>Snowball is an AI agent that asks Technion students exam-style questions between classes, tracks what they miss, and helps them make room for it in their schedule.</p>
+  </div>
+</div>
+
+<main id="main">
+
+<section class="demo wrap" aria-labelledby="demo-title">
+  <h2 id="demo-title">See Snowball at work</h2>
+  <div id="video" class="video empty">
+    <p><strong>The demo video is coming soon.</strong> Until then, the example below shows one round of practice.</p>
+  </div>
+</section>
+
+<section class="loop wrap" aria-labelledby="loop-title">
+  <div class="intro">
+    <h2 id="loop-title">Short practice, layer by layer</h2>
+    <p>Snowball asks, and you answer from memory instead of rereading. This is called active recall. A snowball builds up one layer at a time, and so does short practice over the weeks before an exam.</p>
+  </div>
+  <ol class="steps">
+    <li class="first">
+      <h3>Answer a question in a free gap</h3>
+      <p>Tap “Ask me one”. A second agent solves each question before you see it.</p>
+      <div class="question">
+        <p class="when">Free Sunday 09:30-13:30, before the Calculus 1m2 lecture</p>
+        <p class="topic">Limits of functions</p>
+        <p class="ask-text">Compute the limit as <i>x</i> goes to 0 of</p>
+        <p class="formula"><math><mfrac displaystyle="true"><mrow><msqrt><mn>1</mn><mo>+</mo><mn>6</mn><mi>x</mi></msqrt><mo>−</mo><mn>1</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi></mrow></mfrac></math></p>
+        <p class="ask-text">Give the answer as a single number.</p>
+      </div>
+    </li>
+    <li>
+      <h3>Snowball marks it and tracks the topic</h3>
+      <p>You see if the answer is right. The topic list shows where you stand.</p>
+      <ul class="topics">
+        <li>Limits of sequences <span>Not asked</span></li>
+        <li class="missed">Limits of functions <span>Missed</span></li>
+        <li>Continuity and derivatives <span>Not asked</span></li>
+      </ul>
+    </li>
+    <li>
+      <h3>A missed topic is due again the next day</h3>
+      <p>It stays marked as missed until you do better on it.</p>
+    </li>
+    <li>
+      <h3>You make room for it in the week</h3>
+      <p>Tap “Make room for this” and Snowball looks for free time. In this example it adds two study blocks, once you say yes.</p>
+      <ul class="slots"><li>Sun 10:30-12:30</li><li>Tue 10:00-12:00</li></ul>
+    </li>
+  </ol>
+  <p class="courses">Practice covers two courses so far, Calculus 1m2 and Algebra 1m2.</p>
+</section>
+
+<section class="how wrap" aria-labelledby="how-title">
+  <div class="intro">
+    <h2 id="how-title">When the week changes, keep your study time</h2>
+    <p>A new work shift can push out the hours you kept for studying. Write one sentence about it. Snowball moves what has to move, using real Technion course groups. Code then checks the plan for clashes. A new weekly plan is not saved before you say yes.</p>
+  </div>
+
+  <div id="example" data-state="after">
+    <div class="bar">
+      <p>Example week. Noa and Dan are made-up students. <span class="only-after">Dashed boxes show the old places.</span></p>
+      <div class="switch" role="group" aria-label="Which week to show">
+        <button type="button" data-show="before" aria-pressed="false">Before</button>
+        <button type="button" data-show="after" aria-pressed="true">After</button>
+      </div>
+    </div>
+
+    <div class="sheet">
+      <div class="week" role="group" aria-label="Noa’s week, Sunday to Thursday">
+        <div class="days" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span></div>
+        <div class="hours" aria-hidden="true"><span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span></div>
+        <div class="grid">
+          <div class="b class" style="--d:0;--s:5.5;--l:2"><strong>Calculus<span class="wide"> 1m2</span> lecture</strong><span class="t"><span class="vh">Sunday </span>13:30-15:30</span></div>
+          <div class="b class" style="--d:0;--s:8.5;--l:1"><strong>Physics 1 tutorial</strong><span class="t"><span class="vh">Sunday </span>16:30-17:30</span></div>
+          <div class="b class" style="--d:1;--s:0.5;--l:2"><strong>Calculus<span class="wide"> 1m2</span> tutorial</strong><span class="t"><span class="vh">Monday </span>08:30-10:30</span></div>
+          <div class="b class" style="--d:1;--s:2.5;--l:2"><strong><span class="wide">Engineering </span>Graphics tutorial</strong><span class="t"><span class="vh">Monday </span>10:30-12:30</span></div>
+          <div class="b class" style="--d:1;--s:4.5;--l:2"><strong>Python lecture</strong><span class="t"><span class="vh">Monday </span>12:30-14:30</span></div>
+          <div class="b class" style="--d:1;--s:6.5;--l:2"><strong>Algebra<span class="wide"> 1m2</span> lecture</strong><span class="t"><span class="vh">Monday </span>14:30-16:30</span></div>
+          <div class="b class" style="--d:1;--s:8.5;--l:2"><strong>Calculus<span class="wide"> 1m2</span> lecture</strong><span class="t"><span class="vh">Monday </span>16:30-18:30</span></div>
+          <div class="b class" style="--d:2;--s:4.5;--l:2"><strong>Physics 1 lecture</strong><span class="t"><span class="vh">Tuesday </span>12:30-14:30</span></div>
+          <div class="b quiz" style="--d:2;--s:9.5;--l:2"><strong>Algebra<span class="wide"> 1m2</span> quiz</strong><span class="t"><span class="vh">Tuesday </span>17:30-19:30</span></div>
+          <div class="b own" style="--d:3;--s:10;--l:1.5"><strong>Gym</strong><span class="t"><span class="vh">Wednesday </span>18:00-19:30</span></div>
+          <div class="b class" style="--d:4;--s:0.5;--l:2"><strong>Algebra<span class="wide"> 1m2</span> lecture</strong><span class="t"><span class="vh">Thursday </span>08:30-10:30</span></div>
+          <div class="b class" style="--d:4;--s:2.5;--l:2"><strong><span class="wide">Engineering </span>Graphics lecture</strong><span class="t"><span class="vh">Thursday </span>10:30-12:30</span></div>
+          <div class="b class" style="--d:4;--s:4.5;--l:2"><strong>Python tutorial</strong><span class="t"><span class="vh">Thursday </span>12:30-14:30</span></div>
+          <div class="b shift only-after" style="--d:3;--s:0;--l:6"><strong>Shift</strong><span class="t"><span class="vh">Wednesday </span>08:00-14:00</span></div>
+          <div class="b ghost only-after" aria-hidden="true" style="--d:3;--s:0.5;--l:2"><span class="n">2</span></div>
+          <div class="b ghost only-after" aria-hidden="true" style="--d:3;--s:3;--l:3"><span class="n">4</span></div>
+          <div class="b new only-after" style="--d:0;--s:2;--l:2;--i:0"><strong>Algebra study</strong><span class="n" aria-hidden="true">1</span><span class="t"><span class="vh">Sunday </span>10:00-12:00</span></div>
+          <div class="b class move" style="--d:3;--s:0.5;--l:2;--d2:2;--s2:2.5;--i:1"><strong>Algebra<span class="wide"> 1m2</span> tutorial</strong><span class="n" aria-hidden="true">2</span><span class="t only-before"><span class="vh">Wednesday </span>08:30-10:30</span><span class="t only-after"><span class="vh">Tuesday </span>10:30-12:30</span></div>
+          <div class="b new only-after" style="--d:2;--s:6.5;--l:2;--i:2"><strong>Algebra quiz review</strong><span class="n" aria-hidden="true">3</span><span class="t"><span class="vh">Tuesday </span>14:30-16:30</span></div>
+          <div class="b own move" style="--d:3;--s:3;--l:3;--d2:3;--s2:6.5;--i:3"><strong>Calculus homework with Dan</strong><span class="n" aria-hidden="true">4</span><span class="t only-before"><span class="vh">Wednesday </span>11:00-14:00</span><span class="t only-after"><span class="vh">Wednesday </span>14:30-17:30</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ask">
+          <h3>What changed?</h3>
+          <p class="typed">Shift Wednesday 8 to 14, and I'm lost in algebra.</p>
+          <button type="button" id="fix" class="act only-before">Fix my week</button>
+        </div>
+        <div class="plan only-after">
+          <dl class="trade">
+            <div><dt>Protected</dt><dd>Algebra tutorial and study time before the quiz</dd></div>
+            <div><dt>Given up</dt><dd>Free time Sunday and Tuesday, rest after Wednesday's shift</dd></div>
+          </dl>
+          <ol class="moves">
+            <li><strong>Algebra study</strong> new, Sun 10:00-12:00</li>
+            <li><strong>Algebra 1m2 tutorial</strong> Wed 08:30-10:30 to Tue 10:30-12:30</li>
+            <li><strong>Algebra quiz review</strong> new, Tue 14:30-16:30</li>
+            <li><strong>Calculus homework with Dan</strong> Wed 11:00-14:00 to Wed 14:30-17:30 <em>Dan still has to agree</em></li>
+          </ol>
+          <p class="answers">Noa can answer <b>“Yes, save it”</b> or <b>“No, because…”</b>. Saying no with a reason gets a new plan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="deal" aria-labelledby="deal-title">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="deal-title">Study with a friend, and let two agents find the time</h2>
+      <p>Noa's shift hits the homework hours with Dan. Noa's agent asks Dan's agent, and they look for a time that fits both weeks.</p>
+    </div>
+    <div class="talk">
+      <div class="axis" aria-hidden="true"><span style="--s:0">14:00</span><span style="--s:2">16:00</span><span style="--s:4">18:00</span><span style="--s:6">20:00</span><span style="--s:8">22:00</span></div>
+      <ol>
+        <li><p><strong>Noa</strong> Wednesday 14:30-17:30?</p><span class="track" aria-hidden="true"><i class="offer" style="--s:.5;--l:3"></i></span></li>
+        <li><p><strong>Dan</strong> No. Not before 18:00.</p><span class="track" aria-hidden="true"><i class="closed" style="--s:0;--l:4"></i></span></li>
+        <li><p><strong>Noa</strong> Wednesday 19:30-22:30?</p><span class="track" aria-hidden="true"><i class="offer" style="--s:5.5;--l:3"></i></span></li>
+        <li><p><strong>Dan</strong> Yes, if you agree.</p><span class="track" aria-hidden="true"><i class="agreed" style="--s:5.5;--l:3"></i></span></li>
+      </ol>
+    </div>
+    <div class="after-talk">
+      <p>Both people must say yes. Only then does the homework move in both weeks.</p>
+      <!-- Privacy line. This is the only place it appears. -->
+      <p id="privacy-line">Your friend never sees your reason. For now, the run logs on Kotama, the platform it runs on, do keep it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="results wrap" aria-labelledby="results-title">
+  <div class="intro">
+    <h2 id="results-title">What we have tested</h2>
+    <p>Our own small tests, 22 December 2026, on prepared cases. No outside users have tried it yet.</p>
+  </div>
+  <dl>
+    <div><dt>New study questions that were correct, with a correct answer</dt><dd>10 of 10</dd></div>
+    <div><dt>Prepared answers marked as we expected</dt><dd>12 of 12</dd></div>
+    <div><dt>Deals agreed, with no clash in either week</dt><dd>10 of 10</dd></div>
+    <div><dt>Weekly plans that passed our code’s checks</dt><dd>8 of 8</dd></div>
+  </dl>
+</section>
+
+<section class="status wrap" aria-labelledby="status-title">
+  <h2 id="status-title">What works today, and what is next</h2>
+  <div class="columns">
+    <div>
+      <h3>Works in our tests</h3>
+      <ul>
+        <li>Study questions and marking</li>
+        <li>Re-planning a week from one sentence</li>
+        <li>Planning again after “No, because…”</li>
+        <li>Agreeing on a homework time through a link, with a script as the friend</li>
+      </ul>
+    </div>
+    <div class="next">
+      <h3>Next</h3>
+      <ul>
+        <li>A public address for the app</li>
+        <li>Keeping your data after a restart</li>
+        <li>Reminders before a free gap</li>
+        <li>Telegram</li>
+        <li>Sign-in</li>
+        <li>Google Calendar</li>
+      </ul>
+    </div>
+  </div>
+  <p class="built">Snowball covers Technion courses, this semester only. It is built on Kotama.</p>
+</section>
+
+</main>
+
+<footer class="close">
+  <div class="wrap">
+    <h2>One free gap, one question</h2>
+    <div class="signups">
+      <a class="signup" data-link="telegramUrl" role="link" aria-disabled="true">Sign up on Telegram <span class="soon">Coming soon</span></a>
+      <a class="signup second" data-link="webUrl" role="link" aria-disabled="true">Sign up on the web <span class="soon">Coming soon</span></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
