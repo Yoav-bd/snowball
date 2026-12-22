@@ -278,3 +278,12 @@ h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); font-weight: 600; line-height: 1; le
   .hero-text p { max-width: 24rem; }
 }
 @media (max-width: 23rem) { .b { font-size: .65rem; letter-spacing: -.03em; } }
+@media (min-width: 56.01rem) and (max-width: 62rem) {
+  .hero-text h1, .hero-text p { max-width: 17.5rem; }
+  .hero-text h1 { font-size: 2.25rem; }
+}
+@media (max-width: 56rem) and (max-height: 30rem) and (orientation: landscape) {
+  .hero-text h1, .hero-text p { max-width: 17.5rem; }
+  .hero-text h1 { font-size: 1.75rem; }
+  .hero-text p { font-size: 1rem; line-height: 1.4; }
+}
