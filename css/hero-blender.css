@@ -1,0 +1,26 @@
+/* Hero with a video rendered in Blender. Loaded after style.css.
+   The first frame is the background, so the picture shows before the video and without it. */
+.hero { background: #c9ddec url("../assets/blender/hero-poster.jpg") 70% 50% / cover no-repeat; }
+.hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-video.ready { opacity: 1; }
+
+/* Keep this query the same as the one in js/hero-video.js. */
+@media (max-aspect-ratio: 1/1) {
+  .hero { background: #a9cdeb url("../assets/blender/hero-poster-tall.jpg") 55% 100% / cover no-repeat; }
+  .hero-video { object-position: 55% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { display: none; }
+}
