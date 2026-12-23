@@ -4,18 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snowball: get ready for the exam in your free gaps</title>
-<meta name="description" content="Snowball is an AI agent for Technion students. It asks exam-style questions in your free gaps, tracks what you miss, and helps you make room for it in the week.">
+<meta name="description" content="Snowball is an AI agent for Technion students. Ask it for an exam-style question between classes. It tracks what you miss and helps you make room to study it.">
 <meta name="theme-color" content="#f4f8fb">
+<link rel="canonical" href="https://yoav-bd.github.io/snowball/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Snowball">
+<meta property="og:url" content="https://yoav-bd.github.io/snowball/">
 <meta property="og:title" content="Snowball: get ready for the exam in your free gaps">
-<meta property="og:description" content="An AI agent for Technion students. It asks exam-style questions in your free gaps, tracks what you miss, and helps you make room for it in the week.">
-<meta property="og:image" content="https://yoav-bd.github.io/snowball/assets/hero-fallback.jpg">
+<meta property="og:description" content="An AI agent for Technion students. Ask it for an exam-style question between classes. It tracks what you miss and helps you make room to study it.">
+<meta property="og:image" content="https://yoav-bd.github.io/snowball/assets/blender/hero-poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
 <meta property="og:image:alt" content="A snowball on a quiet winter slope in early morning light">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+<link rel="stylesheet" href="css/bot-demo.css">
+<link rel="stylesheet" href="css/hero-blender.css">
+<script type="module" src="js/hero-video.js"></script>
 <script type="module" src="js/main.js"></script>
 <noscript><style>.switch { display: none; }</style></noscript>
 </head>
@@ -23,38 +30,93 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="hero">
-  <canvas id="scene" aria-hidden="true"></canvas>
+  <video class="hero-video" data-wide="assets/blender/hero.mp4" data-small="assets/blender/hero-small.mp4" data-tall="assets/blender/hero-tall.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <canvas id="scene" aria-hidden="true" hidden></canvas>
   <header class="top wrap">
     <a class="name" href="#top" id="top">Snowball</a>
-    <div class="signups">
-      <a class="signup" data-link="telegramUrl" role="link" aria-disabled="true">Sign up on Telegram <span class="soon">Coming soon</span></a>
-      <a class="signup second" data-link="webUrl" role="link" aria-disabled="true">Sign up on the web <span class="soon">Coming soon</span></a>
-    </div>
+    <a class="open" data-link="webUrl" href="https://focused-rejoicing-production-34c1f6d9.up.railway.app">Open Snowball</a>
   </header>
   <div class="wrap hero-text">
     <h1>Get ready for the exam in the gaps of your week</h1>
-    <p>Snowball is an AI agent that gives Technion students exam-style questions to answer from memory between classes. It tracks what they miss and helps them make room for it in their schedule.</p>
+    <p>Snowball is an AI agent for Technion students. Ask it for an exam-style question between classes. It tracks what you miss and helps you make room to study it.</p>
+    <div class="signups">
+      <a class="signup" data-link="telegramUrl" href="https://focused-rejoicing-production-34c1f6d9.up.railway.app/?from=telegram">Sign up on Telegram</a>
+      <a class="signup second" data-link="webUrl" href="https://focused-rejoicing-production-34c1f6d9.up.railway.app">Sign up on the web</a>
+    </div>
+    <p class="note">Both start with a Google sign-in.</p>
   </div>
 </div>
 
 <main id="main">
 
 <section class="demo wrap" aria-labelledby="demo-title">
-  <h2 id="demo-title">See Snowball at work</h2>
-  <div id="video" class="video empty">
-    <p><strong>The demo video is coming soon.</strong> Until then, the example below shows one round of practice.</p>
+  <div class="intro">
+    <h2 id="demo-title">What a week with Snowball could look like</h2>
+    <p>This is what we are building. The bot does not write to you first yet. For now, you ask it for a question. Noa is a made-up student.</p>
+    <ul class="bd-story">
+      <li>Noa misses the same rule on three days.</li>
+      <li>Snowball sees it and offers 30 minutes to study.</li>
+      <li>Noa gets the next question on it right.</li>
+    </ul>
+  </div>
+  <div class="bd" role="group" aria-label="Example Telegram chat between Snowball and Noa">
+    <div class="bd-screen">
+      <div class="bd-status" aria-hidden="true">
+        <span class="bd-clock">15:40</span>
+        <i class="bd-island"></i>
+        <svg viewBox="0 0 66 14" width="66" height="14" fill="currentColor"><rect y="9" width="3" height="4" rx="1"/><rect x="5" y="6.5" width="3" height="6.5" rx="1"/><rect x="10" y="4" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="12" rx="1"/><path d="M31 13l2.6-3.1a4 4 0 0 0-5.2 0z"/><path d="M26.4 7.5a7.2 7.2 0 0 1 9.2 0M23.8 4.4a11.2 11.2 0 0 1 14.4 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="43.5" y="1.5" width="18.5" height="11" rx="3" fill="none" stroke="currentColor" opacity=".5"/><rect x="45.2" y="3.2" width="12" height="7.6" rx="1.6"/><rect x="63.5" y="5" width="1.6" height="4" rx=".8" opacity=".5"/></svg>
+      </div>
+      <div class="bd-head">
+        <svg aria-hidden="true" viewBox="0 0 10 18" width="10" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 1.5L1.5 9l7 7.5"/></svg>
+        <p><strong>Snowball</strong><span>bot</span></p>
+        <i class="bd-face" aria-hidden="true"></i>
+      </div>
+      <div class="bd-chat">
+        <div class="bd-list">
+            <p class="bd-day">Sunday</p>
+            <div class="bd-msg"><span class="vh">Snowball: </span><p>You have time until 16:30.</p><p>Find the limit as n → ∞ of</p><p class="bd-math">√(n² + 4n) − n</p><span class="bd-time">15:40</span></div>
+            <div class="bd-msg bd-me"><span class="vh">Noa: </span><p>0</p><span class="bd-time">15:43</span></div>
+            <div class="bd-msg"><span class="vh">Snowball: </span><p><strong>Not right.</strong> It is 2. Missed rule: multiply by the conjugate.</p><p class="bd-math">4n / (√(n² + 4n) + n) → 2</p><span class="bd-time">15:43</span></div>
+            <p class="bd-day">Tuesday</p>
+            <div class="bd-msg"><span class="vh">Snowball: </span><p>Limit of <b>√(n² + 6n) − n</b> <span class="bd-keep">as n → ∞?</span></p><span class="bd-time">14:45</span></div>
+            <div class="bd-msg bd-me"><span class="vh">Noa: </span><p>0</p><span class="bd-time">14:47</span></div>
+            <div class="bd-msg"><span class="vh">Snowball: </span><p><strong>Not right.</strong> It is 3. Same rule as Sunday.</p><span class="bd-time">14:47</span></div>
+            <p class="bd-day">Thursday</p>
+            <div class="bd-msg"><span class="vh">Snowball: </span><p>Limit of <b>√(n² + 10n) − n</b> <span class="bd-keep">as n → ∞?</span></p><span class="bd-time">14:40</span></div>
+            <div class="bd-msg bd-me"><span class="vh">Noa: </span><p>0</p><span class="bd-time">14:42</span></div>
+            <div class="bd-msg"><span class="vh">Snowball: </span><p><strong>Not right.</strong> It is 5. You missed this rule on three days.</p><span class="bd-time">14:42</span></div>
+            <div class="bd-msg"><span class="vh">Snowball: </span><p>Take 30 minutes for it on Sunday, <span class="bd-keep">10:00-10:30?</span></p><span class="bd-time">14:42</span></div>
+            <div class="bd-msg bd-me"><span class="vh">Noa: </span><p>Yes</p><span class="bd-time">14:43</span></div>
+            <div class="bd-msg"><span class="vh">Snowball: </span><p>Saved. Your week is updated.</p><span class="bd-time">14:43</span></div>
+            <p class="bd-day">Next Sunday</p>
+            <div class="bd-msg"><span class="vh">Snowball: </span><p>Limit of <b>√(n² + 8n) − n</b> <span class="bd-keep">as n → ∞?</span></p><span class="bd-time">15:35</span></div>
+            <div class="bd-msg bd-me"><span class="vh">Noa: </span><p>4</p><span class="bd-time">15:38</span></div>
+            <div class="bd-msg"><span class="vh">Snowball: </span><p><strong>Right.</strong> This time you used the rule.</p><span class="bd-time">15:38</span></div>
+        </div>
+      </div>
+      <div class="bd-foot" aria-hidden="true">
+        <div class="bd-bar">
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg>
+          <span class="bd-field" data-draft=""></span>
+          <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="1.5" width="6" height="10.5" rx="3"/><path d="M4 9.5a6 6 0 0 0 12 0M10 15.5v3"/></svg>
+        </div>
+        <i class="bd-home"></i>
+      </div>
+    </div>
   </div>
 </section>
+<!-- Right after the phone, so its height is set before the rest of the page is drawn. -->
+<script src="js/bot-demo.js"></script>
 
 <section class="loop wrap" aria-labelledby="loop-title">
   <div class="intro">
     <h2 id="loop-title">Short practice, layer by layer</h2>
-    <p>Snowball asks, and you answer from memory instead of rereading. This is called active recall. A snowball builds up one layer at a time, and so does short practice over the weeks before an exam.</p>
+    <p>Snowball asks, and you answer from memory instead of rereading. This is called active recall. A snowball grows one layer at a time. So does what you remember. Here is one example.</p>
   </div>
   <ol class="steps">
     <li class="first">
       <h3>Answer a question in a free gap</h3>
-      <p>Tap “Ask me one”. A second agent solves each question before you see it.</p>
+      <p>Ask for one on the website or in Telegram. A second agent solves each question before you see it.</p>
       <div class="question">
         <p class="when">Free Sunday 09:30-13:30, before the Calculus 1m2 lecture</p>
         <p class="topic">Limits of functions</p>
@@ -65,7 +127,7 @@
     </li>
     <li>
       <h3>Snowball marks it and tracks the topic</h3>
-      <p>Say the example student answers 3/2. The right answer is 3/4, so Snowball says “Not right” and marks the topic as missed.</p>
+      <p>Say you answer 3/2. The right answer is 3/4, so Snowball says “Not right” and marks the topic as missed.</p>
       <ul class="topics">
         <li>Limits of sequences <span>Not asked</span></li>
         <li class="missed">Limits of functions <span>Missed</span></li>
@@ -78,17 +140,17 @@
     </li>
     <li>
       <h3>You make room for it in the week</h3>
-      <p>Tap “Make room for this” and Snowball looks for free time. It adds study blocks once you say yes. This example is separate from the week below.</p>
+      <p>Tap “Make room for this” and Snowball looks for free time. It can also offer this by itself after a wrong answer. Nothing is added until you say yes.</p>
       <ul class="slots"><li>Sun 10:30-12:30</li><li>Tue 10:00-12:00</li></ul>
     </li>
   </ol>
-  <p class="courses">Practice covers two courses so far, Calculus 1m2 and Algebra 1m2.</p>
+  <p class="courses">There are questions for three courses today: Calculus 1m, Calculus 1m2 and Algebra 1m2.</p>
 </section>
 
 <section class="how wrap" aria-labelledby="how-title">
   <div class="intro">
     <h2 id="how-title">When the week changes, keep your study time</h2>
-    <p>A new work shift can take the hours you kept for a topic you missed. Write one sentence about it. Snowball moves what has to move, using real Technion course groups. Code then checks the plan for clashes. A new weekly plan is not saved before you say yes.</p>
+    <p>A new work shift can take your study hours. Write one sentence about it. Snowball suggests a new week, using real Technion course groups. Our code checks it for clashes. It is saved only when you say yes.</p>
   </div>
 
   <div id="example" data-state="after">
@@ -170,20 +232,42 @@
     <div class="after-talk">
       <p>Both people must say yes. Only then does the homework move in both weeks.</p>
       <!-- Privacy line. This is the only place it appears. -->
-      <p id="privacy-line">Your friend never sees your reason. For now, the run logs on Kotama, the platform it runs on, do keep it.</p>
+      <p id="privacy-line">Your friend is not shown your reason. Our agents may read it. For now, the run logs on Kotama, the platform they run on, may keep it.</p>
     </div>
   </div>
+</section>
+
+<section class="start wrap" aria-labelledby="start-title">
+  <h2 id="start-title">How to start</h2>
+  <ol>
+    <li>
+      <h3>Sign in with Google</h3>
+      <p>This makes your account.</p>
+    </li>
+    <li>
+      <h3>Connect Google Calendar</h3>
+      <p>Snowball reads only when you are busy. It does not read event names. This part is still in testing. You can skip it.</p>
+    </li>
+    <li>
+      <h3>Connect Telegram</h3>
+      <p>On a computer, scan a QR code with your phone. On a phone, tap a button. You can skip this.</p>
+    </li>
+    <li>
+      <h3>Add your courses</h3>
+      <p>Upload the .ics file from CheeseFork, the Technion timetable site, or add courses by hand.</p>
+    </li>
+  </ol>
 </section>
 
 <section class="results wrap" aria-labelledby="results-title">
   <div class="intro">
     <h2 id="results-title">What we have tested</h2>
-    <p>Our own small tests, 22 December 2026, on prepared cases. No outside users have tried it yet.</p>
+    <p>Our own small tests, 22 December 2026, on prepared cases. They are not results from real students.</p>
   </div>
   <dl>
-    <div><dt>New study questions that were correct, with a correct answer</dt><dd>10 of 10</dd></div>
+    <div><dt>New questions that were correct, with a correct answer</dt><dd>10 of 10</dd></div>
     <div><dt>Prepared answers marked as we expected</dt><dd>12 of 12</dd></div>
-    <div><dt>Deals agreed, with no clash in either week</dt><dd>10 of 10</dd></div>
+    <div><dt>Study times agreed by two agents, with no clash</dt><dd>10 of 10</dd></div>
     <div><dt>Weekly plans that passed our code’s checks</dt><dd>8 of 8</dd></div>
   </dl>
 </section>
@@ -192,27 +276,27 @@
   <h2 id="status-title">What works today, and what is next</h2>
   <div class="columns">
     <div>
-      <h3>Works in our tests</h3>
+      <h3>Works today</h3>
       <ul>
-        <li>Study questions and marking</li>
-        <li>Re-planning a week from one sentence</li>
-        <li>Planning again after “No, because…”</li>
-        <li>Agreeing on a homework time through a link, with a script as the friend</li>
+        <li>Questions and marking in three courses, on the website and in Telegram</li>
+        <li>Sign-in with Google</li>
+        <li>Courses from a CheeseFork .ics file or by hand</li>
+        <li>A new plan for the week from one sentence, and another one if you say no</li>
+        <li>Agreeing on a study time with a friend, through a link. We tested this with a script as the friend.</li>
       </ul>
     </div>
     <div class="next">
       <h3>Next</h3>
       <ul>
-        <li>A public address for the app</li>
-        <li>Keeping your data after a restart</li>
-        <li>Reminders before a free gap</li>
-        <li>Telegram</li>
-        <li>Sign-in</li>
-        <li>Google Calendar</li>
+        <li>Busy hours from Google Calendar. This is built and in testing.</li>
+        <li>The bot writes to you first, in a free gap</li>
+        <li>An agent decides when to write</li>
+        <li>An agent reads a course’s old exams and makes questions, for any course</li>
+        <li>The week changes only after a trend of wrong answers. Today one wrong answer can lead to an offer of study time.</li>
       </ul>
     </div>
   </div>
-  <p class="built">Snowball covers Technion courses, this semester only. It is built on Kotama.</p>
+  <p class="built">The agents run on Kotama, a platform for AI agents. The website, the Telegram bot and the database are our own.</p>
 </section>
 
 </main>
@@ -221,8 +305,8 @@
   <div class="wrap">
     <h2>Answer from memory, see what you missed, make time for it</h2>
     <div class="signups">
-      <a class="signup" data-link="telegramUrl" role="link" aria-disabled="true">Sign up on Telegram <span class="soon">Coming soon</span></a>
-      <a class="signup second" data-link="webUrl" role="link" aria-disabled="true">Sign up on the web <span class="soon">Coming soon</span></a>
+      <a class="signup" data-link="telegramUrl" href="https://focused-rejoicing-production-34c1f6d9.up.railway.app/?from=telegram">Sign up on Telegram</a>
+      <a class="signup second" data-link="webUrl" href="https://focused-rejoicing-production-34c1f6d9.up.railway.app">Sign up on the web</a>
     </div>
   </div>
 </footer>

@@ -1,0 +1,77 @@
+/* The example Telegram chat on a drawn iPhone. Plain text in the page, nothing to press.
+   Without .bd-live (no JavaScript, or reduced motion) the phone is as tall as the whole chat. */
+.bd-story { display: grid; gap: .5rem; margin-top: 1.5rem; }
+.bd-story li { padding-left: 1rem; border-left: 3px solid var(--slate); }
+
+.bd {
+  position: relative;
+  width: 18.75rem;
+  margin: 2rem auto 0;
+  padding: .5rem;
+  border-radius: 3.1rem;
+  background: #0b0f14;
+  box-shadow: inset 0 0 0 2px #5d6b78, inset 0 0 0 4px #1b232b, 0 1.25rem 2.5rem -1rem rgb(18 38 58 / .45);
+  font-size: .9375rem;
+  line-height: 1.35;
+}
+/* Side buttons */
+.bd::before, .bd::after { content: ""; position: absolute; z-index: -1; width: 4px; background: #3a4650; }
+.bd::before { left: -2px; top: 7rem; height: 2.75rem; border-radius: 2px 0 0 2px; box-shadow: 0 3.5rem 0 #3a4650, 0 -3rem 0 -0.5px #3a4650; }
+.bd::after { right: -2px; top: 9rem; height: 4.5rem; border-radius: 0 2px 2px 0; }
+.demo { isolation: isolate; }
+.bd-screen { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 2.6rem; background: #dce8f0; }
+
+.bd-status { position: relative; flex: none; display: flex; align-items: center; justify-content: space-between; height: 3rem; padding: .25rem 1.1rem 0 1.75rem; background: var(--white); }
+.bd-clock { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bd-island { position: absolute; left: 50%; top: .65rem; width: 5.25rem; height: 1.55rem; margin-left: -2.625rem; border-radius: 1rem; background: #000; }
+.bd-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: .25rem .9rem .5rem; border-bottom: 1px solid var(--edge); background: var(--white); text-align: center; }
+.bd-head strong { display: block; font-size: 1rem; font-weight: 600; line-height: 1.2; }
+.bd-head p span { display: block; font-size: .8125rem; line-height: 1.2; color: var(--slate-text); }
+.bd-head svg { width: 2.1rem; height: 1.1rem; margin-left: -.7rem; }
+.bd-face { flex: none; width: 2.1rem; height: 2.1rem; border: 2px solid var(--slate); border-radius: 50%; background: radial-gradient(circle at 68% 72%, var(--ice) 0 32%, transparent 33%) var(--snow); }
+
+.bd-chat { flex: 1; min-height: 0; overflow: hidden; }
+.bd-list { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; padding: .6rem; }
+.bd-day { align-self: center; padding: .1rem .7rem; border-radius: 1rem; background: #c3d6e3; font-size: .8125rem; font-weight: 600; }
+.bd-msg + .bd-day { margin-top: .5rem; }
+.bd-msg { max-width: 88%; padding: .4rem .7rem; border-radius: 1.05rem 1.05rem 1.05rem .3rem; background: var(--white); }
+.bd-msg p { display: inline; }
+.bd-msg p:not(:last-of-type) { display: block; }
+.bd-msg strong, .bd-msg b, .bd-math { font-weight: 600; }
+.bd-msg b, .bd-keep, .bd-math { white-space: nowrap; }
+.bd-time { float: right; margin: .3rem 0 -.1rem .6rem; font-size: .75rem; line-height: 1.2; color: var(--slate-text); font-variant-numeric: tabular-nums; }
+.bd-me { align-self: flex-end; border-radius: 1.05rem 1.05rem .3rem 1.05rem; background: var(--navy); color: var(--white); }
+.bd-me .bd-time { color: #c3d6e3; }
+
+/* A picture of the input bar, not a field. */
+.bd-foot { flex: none; background: var(--white); color: var(--slate-text); }
+.bd-bar { display: flex; align-items: center; gap: .6rem; padding: .5rem .8rem .3rem; border-top: 1px solid var(--edge); }
+.bd-bar svg { flex: none; }
+.bd-field { flex: 1; padding: .25rem .8rem; border: 1px solid var(--edge); border-radius: 1rem; background: var(--snow); }
+.bd-field::before { content: "Message"; }
+.bd-field:not([data-draft=""])::before { content: attr(data-draft); color: var(--navy); }
+.bd-home { display: block; width: 6.5rem; height: 4px; margin: .5rem auto .45rem; border-radius: 2px; background: var(--navy); }
+
+/* While js/bot-demo.js plays the chat. Hidden bubbles keep their place, so screen readers still get all the text. */
+.bd-live { height: 39rem; }
+.bd-live .bd-list { transform: translateY(var(--y, 0)); transition: transform .45s cubic-bezier(.3, .7, .3, 1), opacity .5s; }
+.bd-live .bd-list > :not(.bd-typing) { opacity: 0; }
+.bd-live .bd-list > .bd-on:not(.bd-typing) { opacity: 1; transform: none; transition: opacity .3s, transform .35s cubic-bezier(.3, .7, .3, 1); }
+.bd-live .bd-msg { transform: translateY(.75rem); }
+.bd-live .bd-list.bd-away { opacity: 0; }
+.bd-typing { display: none; }
+.bd-live .bd-typing { position: absolute; left: .6rem; top: var(--top, 0); display: flex; gap: .3rem; padding: .7rem .8rem; border-radius: 1.05rem 1.05rem 1.05rem .3rem; background: var(--white); }
+.bd-typing i { width: .4rem; height: .4rem; border-radius: 50%; background: var(--slate); animation: bd-dot 1.2s infinite; }
+.bd-typing i:nth-child(2) { animation-delay: .2s; }
+.bd-typing i:nth-child(3) { animation-delay: .4s; }
+.bd:not(.bd-play) .bd-typing i { animation-play-state: paused; }
+@keyframes bd-dot { 0%, 60%, 100% { opacity: .35; } 30% { opacity: 1; } }
+
+@media (min-width: 45.01rem) {
+  .demo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem clamp(2rem, 8vw, 8rem); }
+  .bd { width: 20rem; margin: 0; }
+  .bd-live { height: 42rem; }
+}
+@media (min-width: 64rem) {
+  .bd { margin-right: 5rem; }
+}

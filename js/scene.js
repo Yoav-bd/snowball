@@ -684,7 +684,7 @@ export function initScene(canvas, options = {}) {
   const view = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, treeScale: 1, treeIn: 1 };
   function layout() {
     const w = Math.max(1, parent.clientWidth), h = Math.max(1, parent.clientHeight);
-    const s = small(), aspect = w / h;
+    const s = small() && h > w, aspect = w / h; // a small phone held sideways gets the wide framing
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, s ? 1.25 : 1.75) * quality);
     renderer.setSize(w, h, false);
     camera.aspect = aspect;

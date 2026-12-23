@@ -21,6 +21,12 @@
   .hero-video { object-position: 55% 100%; }
 }
 
+/* A phone held sideways. The layout is in style.css. */
+@media (max-width: 60rem) and (max-height: 30rem) and (orientation: landscape) {
+  .hero { background-position: 70% 100%; }
+  .hero-video { object-position: 70% 100%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-video { display: none; }
 }

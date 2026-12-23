@@ -1,16 +1,17 @@
 # Snowball site
 
-A one-page site for Snowball. Plain HTML, CSS and JavaScript, with no build step.
+A one-page site for [Snowball](https://focused-rejoicing-production-34c1f6d9.up.railway.app). Plain HTML, CSS and JavaScript, with no build step.
 
-## Turn on the buttons and the video
+There are two versions with the same text. `index.html` is the main page. Its hero is a video made in Blender. `index-3d.html` has a live 3D hero. Change the text in both. `index-blender.html` only sends old links to the main page.
+
+## Change the links
 
 Edit `js/config.js`:
 
 - `telegramUrl`: the full link for "Sign up on Telegram"
-- `webUrl`: the full link for "Sign up on the web"
-- `videoUrl`: a YouTube link, or a local file such as `assets/demo.mp4`
+- `webUrl`: the full link for "Sign up on the web" and "Open Snowball"
 
-An empty value stays marked as coming soon.
+An empty value marks the button as coming soon. The same links are in both HTML files, for visitors without JavaScript. Change them there too.
 
 ## Look at it locally
 
@@ -24,11 +25,13 @@ Then open http://localhost:8080.
 
 Put the folder on any static host. All paths are relative, so a subpath works. `.nojekyll` lets GitHub Pages serve every file as it is.
 
-Some apps need a full address for the social-card picture. Once the site has one, use it for `og:image` in `index.html`.
+The social-card tags (`og:url`, `og:image`, `canonical`) hold full addresses on `yoav-bd.github.io/snowball`. Change them if the site moves.
 
 ## Edit the copy
 
-All text is in `index.html`. The privacy line appears once, under `id="privacy-line"`.
+All text is in the two HTML files. The privacy line appears once, under `id="privacy-line"`.
+
+The example Telegram chat is plain HTML in the same two files. `css/bot-demo.css` draws the phone. `js/bot-demo.js` plays the messages one after another.
 
 ## Licences
 

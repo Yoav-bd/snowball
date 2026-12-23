@@ -1,7 +1,6 @@
-// Paste a full link between the quotes to turn a button or the video on.
-// An empty value keeps it marked as coming soon.
+// The links behind the buttons. The same links stand in the HTML, so the buttons
+// also work without JavaScript. An empty value marks a button as coming soon.
 export const config = {
-  telegramUrl: '', // for example https://t.me/your_bot
-  webUrl: '',      // for example https://example.com/signup
-  videoUrl: '',    // a YouTube link, or a local file such as assets/demo.mp4
+  telegramUrl: 'https://focused-rejoicing-production-34c1f6d9.up.railway.app/?from=telegram',
+  webUrl: 'https://focused-rejoicing-production-34c1f6d9.up.railway.app',
 };
