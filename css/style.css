@@ -176,6 +176,7 @@ h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); font-weight: 600; line-height: 1; le
 .start li { counter-increment: start; padding-top: 1.25rem; border-top: 2px solid var(--navy); }
 .start h3::before { content: counter(start) ". "; }
 .start li p { margin-top: .25rem; }
+.start-then { max-width: 40rem; margin-top: 2.5rem; }
 
 /* Powered by Kotama. The green is Kotama's own and appears only in its logo and at the ends of the branches. */
 .powered { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin-top: 1.25rem; font-weight: 600; text-decoration: none; }
