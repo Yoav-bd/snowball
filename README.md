@@ -8,8 +8,7 @@ There are two versions with the same text. `index.html` is the main page. Its he
 
 Edit `js/config.js`:
 
-- `telegramUrl`: the full link for "Sign up on Telegram"
-- `webUrl`: the full link for "Sign up on the web" and "Open Snowball"
+- `webUrl`: the full link for "Open Snowball"
 
 An empty value marks the button as coming soon. The same links are in both HTML files, for visitors without JavaScript. Change them there too.
 

@@ -2,7 +2,7 @@ import { config } from './config.js';
 
 const $ = (selector) => document.querySelector(selector);
 
-/* Sign-up buttons */
+/* Links to the app */
 function safeLink(value) {
   try {
     const url = new URL(String(value || '').trim());
