@@ -9,6 +9,7 @@ There are two versions with the same text. `index.html` is the main page. Its he
 Edit `js/config.js`:
 
 - `webUrl`: the full link for "Open Snowball"
+- `analyticsId`: the Google Analytics id (`G-…`). It counts visits and clicks on "Open Snowball". Empty: nothing is counted.
 
 An empty value marks the button as coming soon. The same links are in both HTML files, for visitors without JavaScript. Change them there too.
 
