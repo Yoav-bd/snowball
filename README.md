@@ -1,6 +1,6 @@
 # Snowball site
 
-A one-page site for [Snowball](https://focused-rejoicing-production-34c1f6d9.up.railway.app). Plain HTML, CSS and JavaScript, with no build step.
+A one-page site for [Snowball](https://snowball.up.railway.app). Plain HTML, CSS and JavaScript, with no build step.
 
 There are two versions with the same text. `index.html` is the main page. Its hero is a video made in Blender. `index-3d.html` has a live 3D hero. Change the text in both. `index-blender.html` only sends old links to the main page.
 
